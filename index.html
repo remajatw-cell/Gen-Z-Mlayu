@@ -1831,6 +1831,53 @@
       updateTimer();
       setInterval(updateTimer, 1000);
     }
+	
+	function doGet(e) {
+	  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+	  var rows = sheet.getDataRange().getValues();
+	  if (rows.length <= 1) {
+		return ContentService
+		  .createTextOutput(JSON.stringify({ status: "success", data: [] }))
+		  .setMimeType(ContentService.MimeType.JSON);
+	  }
+
+	  var data = [];
+	  for (var i = 1; i < rows.length; i++) {
+		var r = rows[i];
+		data.push({
+		  id: "sheet-" + i,
+		  timestamp: String(r[0] || ""),
+		  bibNumber: String(r[1] || ""),
+		  fullName: String(r[2] || ""),
+		  gender: String(r[3] || ""),
+		  category: String(r[4] || ""),
+		  origin: String(r[5] || ""),
+		  whatsapp: String(r[6] || "").replace(/^'/, ""),
+		  emergencyName: String(r[7] || ""),
+		  emergencyPhone: String(r[8] || "").replace(/^'/, ""),
+		  medicalNotes: String(r[9] || "Sehat / Tidak ada"),
+		  syncedToSheet: true
+		});
+	  }
+
+	  return ContentService
+		.createTextOutput(JSON.stringify({ status: "success", data: data.reverse() }))
+		.setMimeType(ContentService.MimeType.JSON);
+	}
+	
+	async function fetchRegistrationsFromSheet() {
+      if (!googleSheetWebAppUrl) return;
+      try {
+        const res = await fetch(googleSheetWebAppUrl, { method: 'GET' });
+        const json = await res.json();
+        if (json && json.status === 'success' && Array.isArray(json.data)) {
+          registrations = json.data;
+          saveState();
+        }
+      } catch (err) {
+        console.warn('Gagal memuat rekap dari Google Sheet:', err);
+      }
+    }
 
     // Custom Toast Notification (Replaces alert())
     function showToast(message, type = 'info') {
