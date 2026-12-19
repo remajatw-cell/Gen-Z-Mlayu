@@ -131,9 +131,11 @@
       <div class="flex items-center justify-between h-20">
         <!-- Brand Logo & Title -->
         <a href="#beranda" class="flex items-center gap-3.5 group">
-          <div id="nav-logo-container" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-lg ring-2 ring-limeBrand/40 group-hover:ring-limeBrand transition duration-300 flex-shrink-0 overflow-hidden bg-slateLogo">
-            <!-- Custom SVG Logo injected via JS -->
-          </div>
+          <img
+            src="logoKMM.jpeg"
+            alt="Logo KMM"
+            class="w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-lg ring-2 ring-limeBrand/40 group-hover:ring-limeBrand transition duration-300 flex-shrink-0 object-cover bg-slateLogo"
+          />
           <div>
             <div class="flex items-center gap-1.5">
               <span class="font-display italic font-extrabold text-lg sm:text-xl text-limeBrand tracking-tight">Gen-Z</span>
@@ -1144,37 +1146,37 @@
           <circle cx="250" cy="250" r="248" fill="#233234" />
 
           <!-- Top Sub-labels: "Calm Begins" & "Movement." -->
-          <text x="76" y="152" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="600" letter-spacing="0.2">
+          <text x="92" y="156" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="600" letter-spacing="0.2">
             Calm Begins
           </text>
-          <text x="424" y="152" text-anchor="end" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="800" font-style="italic" letter-spacing="0.2">
+          <text x="408" y="156" text-anchor="end" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="800" font-style="italic" letter-spacing="0.2">
             Movement.
           </text>
 
-          <!-- Main Bold Italic Lime Green Text: "Gen-Z" -->
-          <text x="42" y="272" fill="#7BC12B" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="108" font-weight="900" font-style="italic" letter-spacing="-4">
-            Gen-Z
-          </text>
+          <!-- Centered Group for Logo Title + Checkered Accent -->
+          <g transform="translate(250, 250)">
+            <!-- Main Bold Italic Lime Green Text: "Gen-Z" -->
+            <text x="-206" y="16" fill="#7BC12B" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="94" font-weight="900" font-style="italic" letter-spacing="-3.5">
+              Gen-Z
+            </text>
 
-          <!-- Checkered Flag Accent Right of "Z" -->
-          <g transform="translate(362, 211) skewX(-11)">
-            <!-- Row 1 -->
-            <rect x="0" y="0" width="19" height="19" fill="#FFFFFF" />
-            <rect x="38" y="0" width="19" height="19" fill="#FFFFFF" />
-            <!-- Row 2 -->
-            <rect x="19" y="19" width="19" height="19" fill="#FFFFFF" />
-            <!-- Row 3 -->
-            <rect x="0" y="38" width="19" height="19" fill="#FFFFFF" />
-            <rect x="38" y="38" width="19" height="19" fill="#FFFFFF" />
+            <!-- Checkered Flag Accent Right of "Z" -->
+            <g transform="translate(94, -36) skewX(-11)">
+              <rect x="0" y="0" width="16" height="16" fill="#FFFFFF" />
+              <rect x="32" y="0" width="16" height="16" fill="#FFFFFF" />
+              <rect x="16" y="16" width="16" height="16" fill="#FFFFFF" />
+              <rect x="0" y="32" width="16" height="16" fill="#FFFFFF" />
+              <rect x="32" y="32" width="16" height="16" fill="#FFFFFF" />
+            </g>
+
+            <!-- Pixelated White Text: "Mlayu" centered inside circle -->
+            <text x="26" y="64" text-anchor="middle" fill="#FFFFFF" font-family="'Silkscreen', monospace" font-size="56" font-weight="700" letter-spacing="-2">
+              Mlayu
+            </text>
           </g>
 
-          <!-- Pixelated White Text: "Mlayu" overlapping bottom-right of "Gen-Z" -->
-          <text x="220" y="317" fill="#FFFFFF" font-family="'Silkscreen', monospace" font-size="74" font-weight="700" letter-spacing="-3">
-            Mlayu
-          </text>
-
           <!-- Bottom Italic Tagline: “Running 5 KM - District” -->
-          <text x="250" y="354" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="16" font-weight="600" font-style="italic" letter-spacing="1.4">
+          <text x="250" y="358" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="15.5" font-weight="600" font-style="italic" letter-spacing="1.2">
             “Running 5 KM - District”
           </text>
         </svg>
@@ -1183,7 +1185,7 @@
 
     function initLogos() {
       const svgMarkup = getGenZMlayuLogoSVG();
-      ['nav-logo-container', 'hero-logo-container', 'footer-logo-container', 'modal-logo-container'].forEach(id => {
+      ['hero-logo-container', 'footer-logo-container', 'modal-logo-container'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = svgMarkup;
       });
