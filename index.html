@@ -1148,53 +1148,21 @@
     }
 
     // 3. GOOGLE SHEETS AUTOMATIC SYNC ENGINE
-    function normalizePhone(phone) {
-      const digits = String(phone || '').replace(/\D/g, '');
-      if (digits.startsWith('0')) return '62' + digits.slice(1);
-      if (digits.startsWith('8')) return '62' + digits;
-      return digits;
-    }
-
-    function findDuplicateParticipant(fullName, origin, whatsapp) {
-      const normPhone = normalizePhone(whatsapp);
-      const normName = String(fullName || '').toLowerCase().replace(/\s+/g, ' ').trim();
-      const normOrigin = String(origin || '').toLowerCase().replace(/\s+/g, ' ').trim();
-
-      return registrations.find(r => {
-        const rPhone = normalizePhone(r.whatsapp);
-        const rName = String(r.fullName || '').toLowerCase().replace(/\s+/g, ' ').trim();
-        const rOrigin = String(r.origin || '').toLowerCase().replace(/\s+/g, ' ').trim();
-
-        const samePhone = normPhone && rPhone && normPhone === rPhone;
-        const samePerson = normName && normOrigin && rName === normName && rOrigin === normOrigin;
-        return samePhone || samePerson;
-      });
-    }
-
     async function sendRowToGoogleSheet(participant) {
-      if (!googleSheetWebAppUrl) return { ok: false };
-
+      if (!googleSheetWebAppUrl) return false;
       try {
-        const res = await fetch(googleSheetWebAppUrl, {
+        await fetch(googleSheetWebAppUrl, {
           method: 'POST',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(participant),
         });
-        const json = await res.json();
-
-        if (json && json.status === 'duplicate') {
-          return { ok: false, duplicate: true, bibNumber: json.bibNumber, message: json.message };
-        }
-        if (json && json.status === 'success') {
-          participant.bibNumber = json.bibNumber || participant.bibNumber;
-          participant.syncedToSheet = true;
-          saveState();
-          return { ok: true, bibNumber: participant.bibNumber };
-        }
-        return { ok: false };
+        participant.syncedToSheet = true;
+        saveState();
+        return true;
       } catch (error) {
         console.error('Google Sheet Sync Error:', error);
-        return { ok: false };
+        return false;
       }
     }
 
@@ -1289,25 +1257,6 @@
       submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Memproses & Menyimpan Data...</span>';
 
       const formData = new FormData(this);
-      const formattedName = toTitleCase(formData.get('fullName'));
-      const formattedOrigin = toTitleCase(formData.get('origin'));
-      const rawWhatsapp = formData.get('whatsapp').trim();
-
-      // Segarkan rekap dulu agar cek duplikat lintas-HP lebih akurat
-      await fetchRegistrationsFromSheet(true);
-
-      const existingDup = findDuplicateParticipant(formattedName, formattedOrigin, rawWhatsapp);
-      if (existingDup) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalBtnHTML;
-        showToast(
-          `Data sudah terdaftar dengan BIB ${existingDup.bibNumber} (${existingDup.fullName}).`,
-          'warning'
-        );
-        openEbibModal(existingDup);
-        return;
-      }
-
       const bibNumber = generateNextBibNumber();
       const nowStr = new Date().toLocaleString('id-ID', {
         day: '2-digit', month: '2-digit', year: 'numeric',
@@ -1318,11 +1267,11 @@
         id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
         timestamp: nowStr,
         bibNumber,
-        fullName: formattedName,
+        fullName: toTitleCase(formData.get('fullName')),
         gender: formData.get('gender'),
         category: formData.get('category'),
-        origin: formattedOrigin,
-        whatsapp: rawWhatsapp,
+        origin: toTitleCase(formData.get('origin')),
+        whatsapp: formData.get('whatsapp').trim(),
         emergencyName: toTitleCase(formData.get('emergencyName')),
         emergencyPhone: formData.get('emergencyPhone').trim(),
         medicalNotes: (formData.get('medicalNotes') || '').trim()
@@ -1335,19 +1284,7 @@
       saveState();
 
       if (googleSheetWebAppUrl) {
-        const syncResult = await sendRowToGoogleSheet(newParticipant);
-        if (syncResult.duplicate) {
-          registrations = registrations.filter(r => r.id !== newParticipant.id);
-          saveState();
-          await fetchRegistrationsFromSheet(true);
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnHTML;
-          showToast(
-            syncResult.message || `Peserta sudah terdaftar (BIB ${syncResult.bibNumber || '-'}).`,
-            'warning'
-          );
-          return;
-        }
+        await sendRowToGoogleSheet(newParticipant);
         setTimeout(() => fetchRegistrationsFromSheet(true), 1200);
       }
 
