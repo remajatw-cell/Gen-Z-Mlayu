@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gen-Z Mlayu — Running 5 KM District | KMM Tawangmangu</title>
+
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, Space Grotesk & Silkscreen (Pixel accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    function applyTailwindConfig() {
+      if (window.tailwind) {
+        window.tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                slateDark: '#1E2B2D',
+                slateLogo: '#233234',
+                slateCard: '#27373A',
+                limeBrand: '#7BC12B',
+                limeHover: '#68A821',
+                neonRoute: '#44FF00',
+              },
+              fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+                display: ['Plus Jakarta Sans', 'sans-serif'],
+                grotesk: ['Space Grotesk', 'sans-serif'],
+                pixel: ['Silkscreen', 'monospace'],
+              },
+            },
+          },
+        };
+      }
+    }
+    applyTailwindConfig();
+    window.addEventListener('load', applyTailwindConfig);
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #162022;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    .pixel-font {
+      font-family: 'Silkscreen', monospace;
+      letter-spacing: -0.04em;
+    }
+
+    .glass-panel {
+      background: rgba(35, 50, 52, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-gradient {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(123, 193, 43, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(123, 193, 43, 0.14) 0%, transparent 40%),
+        linear-gradient(135deg, #162022 0%, #233234 55%, #192426 100%);
+    }
+
+    .checkered-strip {
+      background-image:
+        linear-gradient(45deg, #ffffff 25%, transparent 25%),
+        linear-gradient(-45deg, #ffffff 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ffffff 75%),
+        linear-gradient(-45deg, transparent 75%, #ffffff 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #162022;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #354A4D;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7BC12B;
+    }
+
+    /* Print E-BIB Styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #ebib-printable, #ebib-printable * {
+        visibility: visible;
+      }
+      #ebib-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #233234 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-limeBrand selection:text-slateLogo">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- NAVBAR / HEADER                                                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Title -->
+        <a href="#beranda" class="flex items-center gap-3.5 group">
+          <div id="nav-logo-container" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-lg ring-2 ring-limeBrand/40 group-hover:ring-limeBrand transition duration-300 flex-shrink-0 overflow-hidden bg-slateLogo">
+            <!-- Custom SVG Logo injected via JS -->
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display italic font-extrabold text-lg sm:text-xl text-limeBrand tracking-tight">Gen-Z</span>
+              <span class="pixel-font font-bold text-base sm:text-lg text-white">Mlayu</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-300 font-medium tracking-wide">Running 5 KM - District</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-semibold text-slate-200">
+          <a href="#informasi" onclick="switchMainTab('event')" class="hover:text-limeBrand transition">Detail Event</a>
+          <a href="#rute" onclick="switchMainTab('event')" class="hover:text-limeBrand transition">Rute 5 KM</a>
+          <a href="#fasilitas" onclick="switchMainTab('event')" class="hover:text-limeBrand transition">Fasilitas</a>
+          <a href="#daftar" onclick="switchMainTab('event')" class="hover:text-limeBrand transition">Form Pendaftaran</a>
+          <button type="button" onclick="switchMainTab('rekap')" class="flex items-center gap-2 hover:text-limeBrand transition">
+            <span>Rekap & Google Sheets</span>
+            <span id="nav-badge-count" class="bg-limeBrand text-slateLogo text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </nav>
+
+        <!-- Primary CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#daftar" onclick="switchMainTab('event')" class="hidden sm:inline-flex items-center gap-2 bg-limeBrand hover:bg-limeHover text-slateLogo font-extrabold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-limeBrand/20 transition transform hover:-translate-y-0.5">
+            <span>Daftar Sekarang</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20 transition">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slateLogo border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+      <a href="#informasi" onclick="switchMainTab('event'); closeMobileMenu();" class="block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/5">Detail Event</a>
+      <a href="#rute" onclick="switchMainTab('event'); closeMobileMenu();" class="block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/5">Peta Rute 5 KM</a>
+      <a href="#fasilitas" onclick="switchMainTab('event'); closeMobileMenu();" class="block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/5">Fasilitas Peserta</a>
+      <a href="#daftar" onclick="switchMainTab('event'); closeMobileMenu();" class="block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/5">Formulir Pendaftaran</a>
+      <button type="button" onclick="switchMainTab('rekap'); closeMobileMenu();" class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold bg-white/5 text-limeBrand">
+        <span>Data Rekap & Google Sheets</span>
+        <span id="mobile-badge-count" class="bg-limeBrand text-slateLogo text-xs font-extrabold px-2.5 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN VIEW SWITCHER TABS (EVENT & PENDAFTARAN vs REKAP GOOGLE SHEETS)  -->
+  <!-- ===================================================================== -->
+  <div class="bg-[#121B1D] border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="inline-flex p-1 rounded-2xl bg-slateLogo border border-white/10 w-full sm:w-auto">
+        <button id="tab-btn-event" type="button" onclick="switchMainTab('event')" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-limeBrand text-slateLogo shadow transition">
+          <i class="fa-solid fa-person-running mr-1.5"></i> Halaman Event & Daftar
+        </button>
+        <button id="tab-btn-rekap" type="button" onclick="switchMainTab('rekap')" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-table-list"></i>
+          <span>Rekap Otomatis & Google Sheet</span>
+          <span id="tab-badge-count" class="bg-white/15 text-white text-[11px] px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+
+      <!-- Google Sheets Live Connection Indicator -->
+      <div class="flex items-center gap-2 text-xs">
+        <span id="gsheet-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="gsheet-status-text" class="text-slate-300 font-medium">Mode Penyimpanan Lokal + Siap Sync Google Sheet</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: LANDING PAGE & FORMULIR PENDAFTARAN                           -->
+  <!-- ===================================================================== -->
+  <main id="view-event">
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="hero-gradient relative overflow-hidden pt-10 pb-16 lg:py-20 border-b border-white/10">
+      <!-- Decorative Checkered Corner Accent -->
+      <div class="hidden lg:block absolute top-8 right-8 w-24 h-12 checkered-strip opacity-15 rounded-lg"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Event Typography & Poster Data -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <!-- Organizer Pill -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-limeBrand"></span>
+              <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-white">RUN • KMM TAWANGMANGU</span>
+            </div>
+
+            <!-- Tagline Top -->
+            <div class="flex items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm font-semibold tracking-widest uppercase text-slate-300">
+              <span>Calm Begins</span>
+              <span class="text-limeBrand">•</span>
+              <span class="italic font-bold text-white">Movement.</span>
+            </div>
+
+            <!-- Main Event Title (Matching Logo Typography) -->
+            <div class="space-y-2">
+              <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none">
+                <span class="font-display italic text-limeBrand">Gen-Z</span>
+                <span class="pixel-font text-white block sm:inline sm:ml-2">Mlayu</span>
+              </h1>
+              <p class="text-xl sm:text-2xl italic font-semibold text-slate-200 tracking-wide pt-1">
+                “Running 5 KM - District”
+              </p>
+            </div>
+
+            <!-- Key Highlights Badges from Poster -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+              <div class="glass-panel rounded-2xl p-4 text-left">
+                <div class="text-limeBrand text-xs font-bold uppercase tracking-wider mb-1">
+                  <i class="fa-regular fa-calendar-check mr-1.5"></i>Tanggal
+                </div>
+                <div class="font-bold text-white text-sm sm:text-base">Sabtu, 26 Des 2026</div>
+              </div>
+
+              <div class="glass-panel rounded-2xl p-4 text-left">
+                <div class="text-limeBrand text-xs font-bold uppercase tracking-wider mb-1">
+                  <i class="fa-regular fa-clock mr-1.5"></i>Waktu Start
+                </div>
+                <div class="font-bold text-white text-sm sm:text-base">06.00 WIB</div>
+              </div>
+
+              <div class="glass-panel rounded-2xl p-4 text-left">
+                <div class="text-limeBrand text-xs font-bold uppercase tracking-wider mb-1">
+                  <i class="fa-solid fa-location-dot mr-1.5"></i>Lokasi
+                </div>
+                <div class="font-bold text-white text-sm sm:text-base">Pondok Insan Qur'any</div>
+              </div>
+            </div>
+
+            <!-- Target Audience Banner -->
+            <div class="bg-limeBrand/15 border border-limeBrand/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+              <div class="w-10 h-10 rounded-xl bg-limeBrand text-slateLogo flex items-center justify-center flex-shrink-0 font-bold text-lg">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider font-bold text-limeBrand">Kategori Peserta Resmi</p>
+                <p class="text-sm sm:text-base font-bold text-white">Generus Putra & Putri — Pra-Remaja s.d. Usman</p>
+              </div>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#daftar" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-limeBrand hover:bg-limeHover text-slateLogo font-extrabold text-base px-8 py-4 rounded-2xl shadow-xl shadow-limeBrand/25 transition transform hover:-translate-y-0.5">
+                <i class="fa-solid fa-id-card"></i>
+                <span>Isi Formulir Pendaftaran</span>
+              </a>
+              <a href="#rute" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-bold text-base px-7 py-4 rounded-2xl border border-white/15 transition">
+                <i class="fa-solid fa-route text-limeBrand"></i>
+                <span>Lihat Peta Rute 5 KM</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Official Circular Logo Emblem & Live Countdown -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full p-2 bg-gradient-to-tr from-limeBrand/60 via-white/20 to-limeBrand/60 shadow-2xl shadow-black/60">
+              <div id="hero-logo-container" class="w-full h-full rounded-full overflow-hidden bg-slateLogo">
+                <!-- High-precision SVG Logo injected via JS -->
+              </div>
+            </div>
+
+            <!-- Countdown Timer Card -->
+            <div class="w-full max-w-md -mt-6 relative z-20 glass-panel rounded-2xl p-4 sm:p-5 shadow-2xl border border-limeBrand/30">
+              <p class="text-center text-xs font-bold uppercase tracking-widest text-limeBrand mb-3">
+                Hitung Mundur Menuju Flag Off (26 Des 2026)
+              </p>
+              <div class="grid grid-cols-4 gap-2.5 text-center" id="countdown-box">
+                <div class="bg-black/35 rounded-xl py-2.5 px-1 border border-white/10">
+                  <div id="cd-days" class="text-xl sm:text-2xl font-extrabold text-white">00</div>
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Hari</div>
+                </div>
+                <div class="bg-black/35 rounded-xl py-2.5 px-1 border border-white/10">
+                  <div id="cd-hours" class="text-xl sm:text-2xl font-extrabold text-white">00</div>
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Jam</div>
+                </div>
+                <div class="bg-black/35 rounded-xl py-2.5 px-1 border border-white/10">
+                  <div id="cd-minutes" class="text-xl sm:text-2xl font-extrabold text-white">00</div>
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Menit</div>
+                </div>
+                <div class="bg-black/35 rounded-xl py-2.5 px-1 border border-white/10">
+                  <div id="cd-seconds" class="text-xl sm:text-2xl font-extrabold text-limeBrand">00</div>
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Detik</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DETAIL INFORMASI EVENT                                                -->
+    <!-- ===================================================================== -->
+    <section id="informasi" class="py-16 border-b border-white/10 bg-[#182325]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="font-grotesk text-limeBrand font-bold text-xs uppercase tracking-widest">INFORMASI RESMI KEGIATAN</span>
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white mt-2">Detail Pelaksanaan Gen-Z Mlayu</h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-3">
+            Diselenggarakan oleh <strong>KMM Tawangmangu</strong> sebagai ajang olahraga sehat, kebersamaan, dan semangat positif bagi seluruh generus.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <div class="glass-panel rounded-2xl p-6 hover:border-limeBrand/50 transition">
+            <div class="w-12 h-12 rounded-xl bg-limeBrand/15 text-limeBrand flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <h3 class="font-bold text-lg text-white mb-1">Hari & Tanggal</h3>
+            <p class="text-limeBrand font-extrabold text-base">Sabtu, 26 Desember 2026</p>
+            <p class="text-slate-400 text-xs mt-2">Registrasi ulang & pengambilan BIB mulai pukul 05.15 WIB di lokasi.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="glass-panel rounded-2xl p-6 hover:border-limeBrand/50 transition">
+            <div class="w-12 h-12 rounded-xl bg-limeBrand/15 text-limeBrand flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-stopwatch"></i>
+            </div>
+            <h3 class="font-bold text-lg text-white mb-1">Waktu Start</h3>
+            <p class="text-limeBrand font-extrabold text-base">06.00 WIB — Selesai</p>
+            <p class="text-slate-400 text-xs mt-2">Pemanasan bersama dilakukan 15 menit sebelum garis start dibuka.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="glass-panel rounded-2xl p-6 hover:border-limeBrand/50 transition">
+            <div class="w-12 h-12 rounded-xl bg-limeBrand/15 text-limeBrand flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-mosque"></i>
+            </div>
+            <h3 class="font-bold text-lg text-white mb-1">Titik Start & Finish</h3>
+            <p class="text-limeBrand font-extrabold text-base">Pondok Insan Qur'any</p>
+            <p class="text-slate-400 text-xs mt-2">Rute District 5 KM dengan pengawalan tim panitia & marshal.</p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="glass-panel rounded-2xl p-6 hover:border-limeBrand/50 transition">
+            <div class="w-12 h-12 rounded-xl bg-limeBrand/15 text-limeBrand flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-user-group"></i>
+            </div>
+            <h3 class="font-bold text-lg text-white mb-1">Sasaran Peserta</h3>
+            <p class="text-limeBrand font-extrabold text-base">Generus Putra & Putri</p>
+            <p class="text-slate-400 text-xs mt-2">Jenjang Pra-Remaja, Remaja, hingga Pra-Nikah (Usman).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PETA RUTE LARI 5 KM (High-Precision Vector Route Map)                 -->
+    <!-- ===================================================================== -->
+    <section id="rute" class="py-16 border-b border-white/10 bg-[#151F21] relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="font-grotesk text-limeBrand font-bold text-xs uppercase tracking-widest flex items-center gap-2">
+              <i class="fa-solid fa-route"></i> COURSE MAP & TRACK LOOP
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white mt-2">Peta Rute Lari 5 KM</h2>
+          </div>
+          <p class="text-slate-300 text-sm max-w-md">
+            Lintasan tertutup (1 Loop Penuh) sejauh <strong>5 Kilometer</strong> dengan titik Start & Finish di <strong>Pondok Insan Qur'any</strong> serta pos hidrasi <strong>Water Station</strong> di tengah lintasan.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Interactive Route Map Canvas -->
+          <div class="lg:col-span-8 bg-[#1A2628] rounded-3xl p-4 sm:p-6 border border-white/15 shadow-2xl flex flex-col justify-between relative group">
+            <!-- Top Map Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-neonRoute shadow-[0_0_10px_#44FF00]"></span>
+                <span class="font-grotesk font-bold text-xs sm:text-sm text-white tracking-wide uppercase">
+                  District 5 KM Loop — Tawangmangu
+                </span>
+              </div>
+              <button type="button" onclick="openRouteZoomModal()"
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-limeBrand hover:text-slateLogo text-white font-bold text-xs transition shadow">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                <span>Perbesar Peta</span>
+              </button>
+            </div>
+
+            <!-- Precision SVG Route Map Container -->
+            <div id="route-map-container" onclick="openRouteZoomModal()"
+              class="my-4 rounded-2xl bg-[#162123] border border-white/10 p-3 sm:p-6 cursor-zoom-in relative overflow-hidden">
+              <!-- SVG injected via JS -->
+            </div>
+
+            <!-- Bottom Map Hint -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10 text-xs text-slate-400">
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-4 h-1.5 rounded-full bg-neonRoute inline-block"></span> Jalur Lari 5 KM
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-flag-checkered text-white"></i> Start / Finish
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-location-dot text-neonRoute"></i> Water Station
+                </span>
+              </div>
+              <span class="text-slate-400 hidden sm:inline">Klik peta untuk tampilan layar penuh</span>
+            </div>
+          </div>
+
+          <!-- Route Legends & Checkpoints Sidebar -->
+          <div class="lg:col-span-4 flex flex-col justify-between gap-4">
+            <!-- Checkpoint 1: Start & Finish -->
+            <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-white hover:border-limeBrand transition">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-white text-slateLogo flex items-center justify-center text-lg shrink-0 shadow">
+                  <i class="fa-solid fa-flag-checkered"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-grotesk font-bold uppercase tracking-wider text-limeBrand">Titik 0 KM & 5 KM</span>
+                  <h3 class="font-bold text-base text-white mt-0.5">START & FINISH</h3>
+                  <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                    Berlokasi di <strong>Pondok Insan Qur'any</strong> (garis bendera kotak-kotak sisi utara lintasan). Pelari bergerak searah jarum jam menuju sektor timur.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Checkpoint 2: Water Station -->
+            <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-neonRoute hover:border-limeBrand transition">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-neonRoute/20 text-neonRoute border border-neonRoute/40 flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-grotesk font-bold uppercase tracking-wider text-neonRoute">Pos Hidrasi Tengah</span>
+                  <h3 class="font-bold text-base text-white mt-0.5">WATER STATION</h3>
+                  <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                    Tersedia di area cekungan tengah lintasan setelah memutar balik dari ujung timur. Panitia menyediakan air mineral untuk menjaga hidrasi pelari.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Checkpoint 3: Loop Summary -->
+            <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-limeBrand hover:border-limeBrand transition">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-limeBrand/20 text-limeBrand flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-arrows-spin"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-grotesk font-bold uppercase tracking-wider text-limeBrand">Karakteristik Lintasan</span>
+                  <h3 class="font-bold text-base text-white mt-0.5">1 Putaran Penuh (5 KM Loop)</h3>
+                  <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                    Lintasan jalan raya distrik Tawangmangu yang steril dan dijaga marshal di setiap tikungan tajam hingga kembali ke garis Finish.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zoom CTA Button -->
+            <button type="button" onclick="openRouteZoomModal()"
+              class="w-full py-3.5 px-5 rounded-2xl bg-limeBrand/15 hover:bg-limeBrand text-limeBrand hover:text-slateLogo border border-limeBrand/40 font-extrabold text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-expand"></i>
+              <span>Buka Peta Rute Resolusi Tinggi</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FASILITAS PESERTA (5 Fasilitas dari Poster)                           -->
+    <!-- ===================================================================== -->
+    <section id="fasilitas" class="py-16 border-b border-white/10 bg-[#162022]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="font-grotesk text-limeBrand font-bold text-xs uppercase tracking-widest">RACE PACK & BENEFIT</span>
+            <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white mt-2">Fasilitas Peserta</h2>
+          </div>
+          <p class="text-slate-300 text-sm max-w-md">
+            Setiap peserta terdaftar otomatis mendapatkan nomor dada (BIB) digital & fisik serta seluruh fasilitas pendukung berikut:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <!-- Facility 1: BIB Number -->
+          <div class="glass-panel rounded-2xl p-6 text-center hover:-translate-y-1 transition duration-300 border-t-4 border-t-limeBrand">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-limeBrand text-slateLogo flex items-center justify-center text-2xl font-bold mb-4 shadow-lg shadow-limeBrand/20">
+              <i class="fa-solid fa-hashtag"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-white">BIB Number</h3>
+            <p class="text-xs text-slate-300 mt-2">Nomor dada resmi peserta yang otomatis terbit setelah mendaftar.</p>
+          </div>
+
+          <!-- Facility 2: Medali Finisher -->
+          <div class="glass-panel rounded-2xl p-6 text-center hover:-translate-y-1 transition duration-300 border-t-4 border-t-limeBrand">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-limeBrand text-slateLogo flex items-center justify-center text-2xl font-bold mb-4 shadow-lg shadow-limeBrand/20">
+              <i class="fa-solid fa-medal"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-white">Medali Finisher</h3>
+            <p class="text-xs text-slate-300 mt-2">Medali eksklusif Gen-Z Mlayu 5 KM bagi peserta yang menyentuh garis finish.</p>
+          </div>
+
+          <!-- Facility 3: Waterstation -->
+          <div class="glass-panel rounded-2xl p-6 text-center hover:-translate-y-1 transition duration-300 border-t-4 border-t-limeBrand">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-limeBrand text-slateLogo flex items-center justify-center text-2xl font-bold mb-4 shadow-lg shadow-limeBrand/20">
+              <i class="fa-solid fa-bottle-water"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-white">Waterstation</h3>
+            <p class="text-xs text-slate-300 mt-2">Pos hidrasi air mineral di titik strategis sepanjang jalur 5 KM.</p>
+          </div>
+
+          <!-- Facility 4: Refreshment -->
+          <div class="glass-panel rounded-2xl p-6 text-center hover:-translate-y-1 transition duration-300 border-t-4 border-t-limeBrand">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-limeBrand text-slateLogo flex items-center justify-center text-2xl font-bold mb-4 shadow-lg shadow-limeBrand/20">
+              <i class="fa-solid fa-apple-whole"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-white">Refreshment</h3>
+            <p class="text-xs text-slate-300 mt-2">Konsumsi & buah segar pemulihan energi di area finish.</p>
+          </div>
+
+          <!-- Facility 5: Photo -->
+          <div class="glass-panel rounded-2xl p-6 text-center hover:-translate-y-1 transition duration-300 border-t-4 border-t-limeBrand sm:col-span-2 lg:col-span-1">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-limeBrand text-slateLogo flex items-center justify-center text-2xl font-bold mb-4 shadow-lg shadow-limeBrand/20">
+              <i class="fa-solid fa-camera-retro"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-white">Photo</h3>
+            <p class="text-xs text-slate-300 mt-2">Dokumentasi foto aksi lari di lintasan & podium finisher.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FORMULIR PENDAFTARAN PESERTA (Tanpa Kolom Ukuran Jersey/Kaos)         -->
+    <!-- ===================================================================== -->
+    <section id="daftar" class="py-16 lg:py-20 bg-[#182325]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/15">
+          <!-- Form Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-limeBrand/20 text-limeBrand text-xs font-extrabold uppercase tracking-wider mb-2">
+                Pendaftaran Online Resmi
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-white">Formulir Peserta Gen-Z Mlayu</h2>
+              <p class="text-slate-300 text-xs sm:text-sm mt-1">
+                Data otomatis masuk ke rekap panitia, langsung menerbitkan Nomor BIB, dan tersinkronisasi ke Google Sheet.
+              </p>
+            </div>
+            <div class="text-left sm:text-right bg-black/30 px-4 py-3 rounded-2xl border border-white/10">
+              <div class="text-[11px] text-slate-400 uppercase font-bold">Total Terdaftar</div>
+              <div id="form-total-counter" class="text-2xl font-extrabold text-limeBrand">0 Peserta</div>
+            </div>
+          </div>
+
+          <!-- Registration Form -->
+          <form id="registration-form" class="mt-8 space-y-6">
+            <!-- Row 1: Nama Lengkap & Jenis Kelamin -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="fullName" class="block text-sm font-bold text-slate-200 mb-2">
+                  Nama Lengkap Peserta <span class="text-limeBrand">*</span>
+                </label>
+                <input type="text" id="fullName" name="fullName" required placeholder="Contoh: Ahmad Fauzan"
+                  class="w-full px-4 py-3.5 rounded-xl bg-black/35 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-limeBrand focus:ring-2 focus:ring-limeBrand/30 transition" />
+              </div>
+
+              <div>
+                <label class="block text-sm font-bold text-slate-200 mb-2">
+                  Jenis Kelamin (Putra / Putri) <span class="text-limeBrand">*</span>
+                </label>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="gender" value="Putra" required class="peer sr-only" />
+                    <div class="py-3.5 px-4 rounded-xl bg-black/35 border border-white/15 text-center font-bold text-sm text-slate-300 peer-checked:bg-limeBrand peer-checked:text-slateLogo peer-checked:border-limeBrand transition">
+                      <i class="fa-solid fa-mars mr-1.5"></i> Putra
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="gender" value="Putri" required class="peer sr-only" />
+                    <div class="py-3.5 px-4 rounded-xl bg-black/35 border border-white/15 text-center font-bold text-sm text-slate-300 peer-checked:bg-limeBrand peer-checked:text-slateLogo peer-checked:border-limeBrand transition">
+                      <i class="fa-solid fa-venus mr-1.5"></i> Putri
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: Kategori Jenjang & Asal Kelompok / Desa -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="category" class="block text-sm font-bold text-slate-200 mb-2">
+                  Kategori Jenjang (Pra-Remaja s.d. Usman) <span class="text-limeBrand">*</span>
+                </label>
+                <select id="category" name="category" required
+                  class="w-full px-4 py-3.5 rounded-xl bg-[#162022] border border-white/15 text-white focus:outline-none focus:border-limeBrand focus:ring-2 focus:ring-limeBrand/30 transition">
+                  <option value="" disabled selected>-- Pilih Jenjang Pembinaan --</option>
+                  <option value="Pra-Remaja">Pra-Remaja (SMP / MTs)</option>
+                  <option value="Remaja">Remaja (SMA / SMK / MA)</option>
+                  <option value="Pra-Nikah / Usman">Pra-Nikah / Usman (Usia Mandiri)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="origin" class="block text-sm font-bold text-slate-200 mb-2">
+                  Asal Kelompok / Desa / Daerah <span class="text-limeBrand">*</span>
+                </label>
+                <input type="text" id="origin" name="origin" required placeholder="Contoh: Kelompok Tawangmangu / Desa Kalisoro"
+                  class="w-full px-4 py-3.5 rounded-xl bg-black/35 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-limeBrand focus:ring-2 focus:ring-limeBrand/30 transition" />
+              </div>
+            </div>
+
+            <!-- Row 3: Nomor WhatsApp Aktif -->
+            <div>
+              <label for="whatsapp" class="block text-sm font-bold text-slate-200 mb-2">
+                Nomor WhatsApp Aktif <span class="text-limeBrand">*</span>
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-limeBrand font-bold text-sm">
+                  <i class="fa-brands fa-whatsapp text-base"></i>
+                </span>
+                <input type="tel" id="whatsapp" name="whatsapp" required placeholder="081234567890"
+                  class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-black/35 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-limeBrand focus:ring-2 focus:ring-limeBrand/30 transition" />
+              </div>
+            </div>
+
+            <!-- Row 4: Kontak Darurat -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="emergencyName" class="block text-sm font-bold text-slate-200 mb-2">
+                  Nama Kontak Darurat (Orang Tua / Wali) <span class="text-limeBrand">*</span>
+                </label>
+                <input type="text" id="emergencyName" name="emergencyName" required placeholder="Contoh: Bpk. Budi Santoso"
+                  class="w-full px-4 py-3.5 rounded-xl bg-black/35 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-limeBrand focus:ring-2 focus:ring-limeBrand/30 transition" />
+              </div>
+
+              <div>
+                <label for="emergencyPhone" class="block text-sm font-bold text-slate-200 mb-2">
+                  No. HP Kontak Darurat <span class="text-limeBrand">*</span>
+                </label>
+                <input type="tel" id="emergencyPhone" name="emergencyPhone" required placeholder="085712345678"
+                  class="w-full px-4 py-3.5 rounded-xl bg-black/35 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-limeBrand focus:ring-2 focus:ring-limeBrand/30 transition" />
+              </div>
+            </div>
+
+            <!-- Row 5: Riwayat Kesehatan -->
+            <div>
+              <label for="medicalNotes" class="block text-sm font-bold text-slate-200 mb-2">
+                Catatan Kondisi Kesehatan / Riwayat Penyakit (Opsional)
+              </label>
+              <input type="text" id="medicalNotes" name="medicalNotes" placeholder="Kosongkan jika sehat walafiat (misal: Asma ringan / Alergi)"
+                class="w-full px-4 py-3.5 rounded-xl bg-black/35 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-limeBrand focus:ring-2 focus:ring-limeBrand/30 transition" />
+            </div>
+
+            <!-- Declaration Checkbox -->
+            <div class="bg-black/25 p-4 rounded-2xl border border-white/10">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" id="agreement" required class="mt-1 w-5 h-5 rounded accent-limeBrand cursor-pointer" />
+                <span class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Saya menyatakan dalam kondisi sehat jasmani untuk mengikuti kegiatan <strong>Gen-Z Mlayu — Running 5 KM District</strong> pada Sabtu, 26 Desember 2026 pukul 06.00 WIB di Pondok Insan Qur'any serta mematuhi seluruh tata tertib panitia KMM Tawangmangu.
+                </span>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submit-btn"
+              class="w-full py-4 px-6 rounded-2xl bg-limeBrand hover:bg-limeHover text-slateLogo font-extrabold text-base sm:text-lg shadow-xl shadow-limeBrand/25 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Daftar & Simpan Otomatis ke Rekap</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: DASHBOARD REKAP OTOMATIS & INTEGRASI GOOGLE SHEETS            -->
+  <!-- ===================================================================== -->
+  <section id="view-rekap" class="hidden py-12 bg-[#162022] min-h-[75vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+      <!-- Top Header & Action Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-limeBrand">AUTO RECAP & GOOGLE SHEETS SYNC</span>
+          <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-white mt-1">Rekap Data Pendaftaran Peserta</h2>
+          <p class="text-slate-300 text-sm mt-1">
+            Setiap pendaftaran baru otomatis direkap di tabel ini dan dikirim langsung ke Google Sheet yang terhubung.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="openExportPasswordModal()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-limeBrand hover:bg-limeHover text-slateLogo font-extrabold text-xs sm:text-sm shadow transition">
+            <i class="fa-solid fa-download"></i>
+            <span>Export CSV / Excel</span>
+          </button>
+
+          <button type="button" onclick="switchMainTab('event')"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition">
+            <i class="fa-solid fa-plus"></i>
+            <span>Tambah Pendaftar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Statistics Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-limeBrand">
+          <div class="text-xs text-slate-400 font-bold uppercase">Total Pendaftar</div>
+          <div id="stat-total" class="text-3xl font-extrabold text-white mt-1">0</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-sky-400">
+          <div class="text-xs text-slate-400 font-bold uppercase">Peserta Putra</div>
+          <div id="stat-putra" class="text-3xl font-extrabold text-sky-400 mt-1">0</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-pink-400">
+          <div class="text-xs text-slate-400 font-bold uppercase">Peserta Putri</div>
+          <div id="stat-putri" class="text-3xl font-extrabold text-pink-400 mt-1">0</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-amber-400">
+          <div class="text-xs text-slate-400 font-bold uppercase">Pra-Remaja & Remaja</div>
+          <div id="stat-remaja" class="text-3xl font-extrabold text-amber-400 mt-1">0</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-emerald-400 col-span-2 lg:col-span-1">
+          <div class="text-xs text-slate-400 font-bold uppercase">Pra-Nikah / Usman</div>
+          <div id="stat-usman" class="text-3xl font-extrabold text-emerald-400 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-center justify-between">
+        <div class="relative w-full sm:w-80">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input type="text" id="recap-search" oninput="renderRecapTable()" placeholder="Cari nama, No BIB, atau kelompok..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/35 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-limeBrand" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+          <select id="recap-filter-gender" onchange="renderRecapTable()"
+            class="px-3.5 py-2.5 rounded-xl bg-[#162022] border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-limeBrand">
+            <option value="ALL">Semua Gender</option>
+            <option value="Putra">Putra</option>
+            <option value="Putri">Putri</option>
+          </select>
+
+          <select id="recap-filter-category" onchange="renderRecapTable()"
+            class="px-3.5 py-2.5 rounded-xl bg-[#162022] border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-limeBrand">
+            <option value="ALL">Semua Jenjang</option>
+            <option value="Pra-Remaja">Pra-Remaja</option>
+            <option value="Remaja">Remaja</option>
+            <option value="Pra-Nikah / Usman">Pra-Nikah / Usman</option>
+          </select>
+
+          <button type="button" onclick="syncAllUnsyncedToGoogleSheet()"
+            class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-limeBrand text-xs sm:text-sm font-bold transition">
+            <i class="fa-solid fa-rotate mr-1"></i> Sync Ulang Sheet
+          </button>
+        </div>
+      </div>
+
+      <!-- Recap Data Table (Without Jersey Size Column) -->
+      <div class="glass-panel rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-black/40 border-b border-white/10 text-xs uppercase tracking-wider text-slate-300">
+                <th class="py-4 px-4 font-bold">No. BIB</th>
+                <th class="py-4 px-4 font-bold">Nama Lengkap</th>
+                <th class="py-4 px-4 font-bold">L/P</th>
+                <th class="py-4 px-4 font-bold">Jenjang</th>
+                <th class="py-4 px-4 font-bold">Asal Kelompok / Desa</th>
+                <th class="py-4 px-4 font-bold">WhatsApp</th>
+                <th class="py-4 px-4 font-bold">Kontak Darurat</th>
+                <th class="py-4 px-4 font-bold">Status Sheet</th>
+                <th class="py-4 px-4 font-bold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="recap-table-body" class="divide-y divide-white/10 text-sm">
+              <!-- Rows injected dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER (Social Media & Organizer Info from Poster)                    -->
+  <!-- ===================================================================== -->
+  <footer class="bg-[#11191B] border-t border-white/10 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+        <!-- Brand Info -->
+        <div class="flex items-center gap-4 text-center md:text-left">
+          <div id="footer-logo-container" class="w-16 h-16 rounded-full overflow-hidden bg-slateLogo ring-2 ring-limeBrand/40 flex-shrink-0"></div>
+          <div>
+            <h3 class="font-display font-extrabold text-xl text-white">
+              <span class="italic text-limeBrand">Gen-Z</span> <span class="pixel-font">Mlayu</span>
+            </h3>
+            <p class="text-xs text-slate-300 mt-0.5">“Running 5 KM - District” • KMM Tawangmangu</p>
+            <p class="text-xs text-slate-400 mt-1">Sabtu, 26 Desember 2026 • 06.00 WIB • Pondok Insan Qur'any</p>
+          </div>
+        </div>
+
+        <!-- Official Social Media Pill (Matching Bottom of Poster) -->
+        <div class="bg-[#D9D9D9] text-[#1E2B2D] px-5 py-3 rounded-full flex flex-wrap items-center justify-center gap-4 sm:gap-6 shadow-lg text-xs sm:text-sm font-bold">
+          <a href="https://www.youtube.com/@twpedia" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-red-600 transition">
+            <i class="fa-brands fa-youtube text-red-600 text-base"></i>
+            <span>@twpedia</span>
+          </a>
+          <a href="https://www.instagram.com/generus_tawangmangu" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-pink-600 transition">
+            <i class="fa-brands fa-instagram text-slate-900 text-base"></i>
+            <span>@generus_tawangmangu</span>
+          </a>
+          <a href="https://www.tiktok.com/@generustw" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-black transition">
+            <i class="fa-brands fa-tiktok text-slate-900 text-base"></i>
+            <span>@generustw</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/10 text-center text-xs text-slate-500">
+        &copy; 2026 Panitia Gen-Z Mlayu — KMM Tawangmangu. Calm Begins Movement.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: E-BIB DIGITAL CARD AFTER REGISTRATION                        -->
+  <!-- ===================================================================== -->
+  <div id="ebib-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="max-w-lg w-full bg-slateLogo rounded-3xl border border-limeBrand/40 shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Top Bar -->
+      <div class="flex items-center justify-between px-6 py-4 bg-black/30 border-b border-white/10">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-limeBrand">
+          <i class="fa-solid fa-circle-check mr-1.5"></i>Pendaftaran Berhasil
+        </span>
+        <button type="button" onclick="closeEbibModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Printable E-BIB Card -->
+      <div id="ebib-printable" class="p-6 sm:p-8 bg-gradient-to-br from-slateLogo via-[#1E2B2D] to-[#152022] relative">
+        <div class="flex items-center justify-between gap-4 border-b border-white/15 pb-4">
+          <div class="flex items-center gap-3">
+            <div id="modal-logo-container" class="w-14 h-14 rounded-full overflow-hidden bg-slateLogo ring-2 ring-limeBrand"></div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-300">KMM TAWANGMANGU</div>
+              <div class="font-display font-extrabold text-xl text-white">
+                <span class="italic text-limeBrand">Gen-Z</span> <span class="pixel-font">Mlayu</span>
+              </div>
+              <div class="text-[11px] italic text-slate-300">“Running 5 KM - District”</div>
+            </div>
+          </div>
+          <div class="w-10 h-14 checkered-strip rounded opacity-90"></div>
+        </div>
+
+        <!-- BIB Number Display -->
+        <div class="my-6 bg-black/40 rounded-2xl p-5 text-center border border-limeBrand/40">
+          <div class="text-xs font-bold uppercase tracking-widest text-limeBrand">OFFICIAL RACE BIB NUMBER</div>
+          <div id="ebib-number" class="text-4xl sm:text-5xl font-extrabold text-white tracking-wider my-1 pixel-font">GZM-001</div>
+          <div class="text-xs text-slate-300">Sabtu, 26 Desember 2026 • 06.00 WIB • Pondok Insan Qur'any</div>
+        </div>
+
+        <!-- Participant Details Grid (Without Jersey Size) -->
+        <div class="grid grid-cols-2 gap-3 text-xs bg-white/5 rounded-2xl p-4 border border-white/10">
+          <div>
+            <span class="text-slate-400 block">Nama Peserta</span>
+            <span id="ebib-name" class="font-bold text-white text-sm">-</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block">Kategori / Gender</span>
+            <span id="ebib-cat-gender" class="font-bold text-limeBrand text-sm">-</span>
+          </div>
+          <div class="col-span-2">
+            <span class="text-slate-400 block">Asal Kelompok / Desa</span>
+            <span id="ebib-origin" class="font-bold text-white">-</span>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between text-[11px] text-slate-300">
+          <span>Peserta Resmi Gen-Z Mlayu 5 KM</span>
+          <span id="ebib-sync-badge" class="text-limeBrand font-semibold">
+            <i class="fa-solid fa-circle-check mr-1"></i>Tersimpan di Rekap Otomatis
+          </span>
+        </div>
+      </div>
+
+      <!-- Modal Actions -->
+      <div class="px-6 py-4 bg-black/35 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+        <button type="button" onclick="window.print()" class="flex-1 py-3 px-4 rounded-xl bg-limeBrand hover:bg-limeHover text-slateLogo font-extrabold text-sm transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-print"></i> Cetak / Simpan PDF BIB
+        </button>
+        <button type="button" onclick="closeEbibModal(); switchMainTab('rekap');" class="flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-table"></i> Lihat Data Rekap
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: GOOGLE SHEETS AUTO-SYNC CONFIGURATION & APPS SCRIPT          -->
+  <!-- ===================================================================== -->
+  <div id="gsheet-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="max-w-3xl w-full bg-slateLogo rounded-3xl border border-white/20 shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-6 py-4 bg-black/35 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+            <i class="fa-solid fa-table"></i>
+          </div>
+          <h3 class="font-bold text-base sm:text-lg text-white">Integrasi Otomatis ke Google Sheets</h3>
+        </div>
+        <button type="button" onclick="closeGoogleSheetModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6 max-h-[80vh] overflow-y-auto text-sm">
+        <!-- Step 1: URL Input -->
+        <div class="bg-black/30 p-5 rounded-2xl border border-white/10 space-y-3">
+          <label for="apps-script-url" class="block font-bold text-limeBrand">
+            1. Tempel URL Web App Google Apps Script Anda
+          </label>
+          <p class="text-xs text-slate-300">
+            Setelah URL disimpan di bawah ini, setiap peserta yang mendaftar di website akan otomatis dikirim dan ditambahkan sebagai baris baru di Google Sheet Anda secara real-time.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input type="url" id="apps-script-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+              class="flex-1 px-4 py-3 rounded-xl bg-slateDark border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-limeBrand" />
+            <button type="button" onclick="saveGoogleSheetUrl()" class="px-5 py-3 rounded-xl bg-limeBrand hover:bg-limeHover text-slateLogo font-extrabold text-sm whitespace-nowrap transition">
+              Simpan Koneksi
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Apps Script Code -->
+        <div class="bg-black/30 p-5 rounded-2xl border border-white/10 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-white">2. Kode Google Apps Script (Siap Pakai)</span>
+            <button type="button" onclick="copyAppsScriptCode()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 transition">
+              <i class="fa-regular fa-copy"></i> Salin Kode Script
+            </button>
+          </div>
+          <ol class="list-decimal list-inside text-xs text-slate-300 space-y-1">
+            <li>Buka <strong>Google Sheets</strong> baru, lalu klik menu <strong>Ekstensi (Extensions) &gt; Apps Script</strong>.</li>
+            <li>Hapus semua kode yang ada, lalu tempel (paste) kode di bawah ini dan klik <strong>Simpan</strong>.</li>
+            <li>Klik <strong>Terapkan (Deploy) &gt; Deployment baru &gt; Jenis: Aplikasi Web</strong>.</li>
+            <li>Setel <em>Yang memiliki akses</em> menjadi <strong>Siapa saja (Anyone)</strong>, lalu klik <strong>Terapkan</strong> dan salin URL Web App-nya ke kolom langkah 1.</li>
+          </ol>
+
+          <pre id="apps-script-code" class="bg-[#0F1718] text-emerald-300 p-4 rounded-xl text-xs overflow-x-auto border border-white/10 font-mono leading-relaxed">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  
+  // Buat header otomatis jika baris pertama masih kosong
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "Waktu Daftar",
+      "No. BIB",
+      "Nama Lengkap",
+      "Jenis Kelamin",
+      "Kategori Jenjang",
+      "Asal Kelompok / Desa",
+      "No. WhatsApp",
+      "Kontak Darurat",
+      "No. HP Darurat",
+      "Riwayat Kesehatan"
+    ]);
+  }
+
+  var data = JSON.parse(e.postData.contents);
+  
+  sheet.appendRow([
+    data.timestamp || new Date().toLocaleString("id-ID"),
+    data.bibNumber,
+    data.fullName,
+    data.gender,
+    data.category,
+    data.origin,
+    "'" + data.whatsapp,
+    data.emergencyName,
+    "'" + data.emergencyPhone,
+    data.medicalNotes
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "success", bib: data.bibNumber }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: EXPORT PASSWORD VERIFICATION MODAL                           -->
+  <!-- ===================================================================== -->
+  <div id="export-password-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="max-w-md w-full bg-slateLogo rounded-3xl border border-limeBrand/40 shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-6 py-4 bg-black/35 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-limeBrand/20 text-limeBrand flex items-center justify-center">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h3 class="font-bold text-base text-white">Verifikasi Sandi Export</h3>
+        </div>
+        <button type="button" onclick="closeExportPasswordModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="export-password-form" onsubmit="verifyAndExportCSV(event)" class="p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Masukkan sandi khusus panitia untuk mengunduh rekap data peserta dalam format CSV / Excel.
+        </p>
+
+        <div>
+          <label for="export-password-input" class="block text-xs font-bold uppercase tracking-wider text-limeBrand mb-2">
+            Sandi Export
+          </label>
+          <input type="password" id="export-password-input" required placeholder="Masukkan sandi..."
+            class="w-full px-4 py-3 rounded-xl bg-black/35 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-limeBrand focus:ring-2 focus:ring-limeBrand/30 transition" />
+          <p id="export-password-error" class="hidden text-xs text-red-400 font-semibold mt-2">
+            <i class="fa-solid fa-circle-exclamation mr-1"></i>Sandi salah. Silakan coba lagi.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 pt-2">
+          <button type="button" onclick="closeExportPasswordModal()" class="flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition">
+            Batal
+          </button>
+          <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-limeBrand hover:bg-limeHover text-slateLogo font-extrabold text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-download"></i> Konfirmasi & Export
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: ZOOM / FULLSCREEN ROUTE MAP MODAL                            -->
+  <!-- ===================================================================== -->
+  <div id="route-zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto">
+    <div class="max-w-5xl w-full bg-[#1A2628] rounded-3xl border border-white/20 shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-6 py-4 bg-black/40 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-neonRoute shadow-[0_0_10px_#44FF00]"></span>
+          <h3 class="font-display font-bold text-base sm:text-lg text-white">
+            Peta Lintasan Resmi — Gen-Z Mlayu 5 KM District
+          </h3>
+        </div>
+        <button type="button" onclick="closeRouteZoomModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-8 bg-[#141E20]">
+        <div id="route-zoom-container" class="w-full rounded-2xl bg-[#1A2628] border border-white/10 p-4 sm:p-6">
+          <!-- High-res SVG injected via JS -->
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="bg-black/35 p-3.5 rounded-xl border border-white/10 flex items-center gap-3">
+            <i class="fa-solid fa-flag-checkered text-white text-lg"></i>
+            <div>
+              <div class="font-bold text-white">START & FINISH</div>
+              <div class="text-slate-400">Pondok Insan Qur'any (0 KM / 5 KM)</div>
+            </div>
+          </div>
+          <div class="bg-black/35 p-3.5 rounded-xl border border-white/10 flex items-center gap-3">
+            <i class="fa-solid fa-location-dot text-neonRoute text-lg"></i>
+            <div>
+              <div class="font-bold text-neonRoute">WATER STATION</div>
+              <div class="text-slate-400">Pos Hidrasi di Tengah Lintasan</div>
+            </div>
+          </div>
+          <div class="bg-black/35 p-3.5 rounded-xl border border-white/10 flex items-center gap-3">
+            <i class="fa-solid fa-route text-limeBrand text-lg"></i>
+            <div>
+              <div class="font-bold text-limeBrand">JARAK TOTAL 5 KM</div>
+              <div class="text-slate-400">Sabtu, 26 Desember 2026 • 06.00 WIB</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. CUSTOM BRAND LOGO SVG GENERATOR (Matches Image 1 Exactly)
+    // -----------------------------------------------------------------------
+    function getGenZMlayuLogoSVG() {
+      return `
+        <svg viewBox="0 0 500 500" class="w-full h-full block select-none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Dark Slate Teal Circular Background -->
+          <circle cx="250" cy="250" r="248" fill="#233234" />
+
+          <!-- Top Sub-labels: "Calm Begins" & "Movement." -->
+          <text x="76" y="152" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="600" letter-spacing="0.2">
+            Calm Begins
+          </text>
+          <text x="424" y="152" text-anchor="end" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="800" font-style="italic" letter-spacing="0.2">
+            Movement.
+          </text>
+
+          <!-- Main Bold Italic Lime Green Text: "Gen-Z" -->
+          <text x="42" y="272" fill="#7BC12B" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="108" font-weight="900" font-style="italic" letter-spacing="-4">
+            Gen-Z
+          </text>
+
+          <!-- Checkered Flag Accent Right of "Z" -->
+          <g transform="translate(362, 211) skewX(-11)">
+            <!-- Row 1 -->
+            <rect x="0" y="0" width="19" height="19" fill="#FFFFFF" />
+            <rect x="38" y="0" width="19" height="19" fill="#FFFFFF" />
+            <!-- Row 2 -->
+            <rect x="19" y="19" width="19" height="19" fill="#FFFFFF" />
+            <!-- Row 3 -->
+            <rect x="0" y="38" width="19" height="19" fill="#FFFFFF" />
+            <rect x="38" y="38" width="19" height="19" fill="#FFFFFF" />
+          </g>
+
+          <!-- Pixelated White Text: "Mlayu" overlapping bottom-right of "Gen-Z" -->
+          <text x="220" y="317" fill="#FFFFFF" font-family="'Silkscreen', monospace" font-size="74" font-weight="700" letter-spacing="-3">
+            Mlayu
+          </text>
+
+          <!-- Bottom Italic Tagline: “Running 5 KM - District” -->
+          <text x="250" y="354" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="16" font-weight="600" font-style="italic" letter-spacing="1.4">
+            “Running 5 KM - District”
+          </text>
+        </svg>
+      `;
+    }
+
+    function initLogos() {
+      const svgMarkup = getGenZMlayuLogoSVG();
+      ['nav-logo-container', 'hero-logo-container', 'footer-logo-container', 'modal-logo-container'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = svgMarkup;
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 1B. PRECISION 5 KM ROUTE MAP SVG GENERATOR
+    // -----------------------------------------------------------------------
+    function getRouteMapSVG() {
+      return `
+        <svg viewBox="0 0 920 390" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="route-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+            </pattern>
+            <filter id="neon-glow" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="2.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Background & Subtle Grid -->
+          <rect width="920" height="390" rx="14" fill="#1A2628" />
+          <rect width="920" height="390" rx="14" fill="url(#route-grid)" />
+
+          <!-- Soft Outer Track Glow -->
+          <path d="
+            M 148 96 L 200 84 L 246 95 L 310 95 L 415 80 L 502 68 L 552 72 L 610 112 L 652 104 L 718 58 L 840 16 L 876 18 L 904 214 L 724 246 L 668 202 L 696 168 L 702 136 L 692 126 L 614 134 L 608 144 L 600 136 L 554 164 L 506 174 L 492 154 L 468 166 L 464 154 L 442 154 L 442 184 L 506 196 L 522 216 L 532 218 L 534 234 L 526 248 L 516 242 L 496 254 L 462 246 L 440 248 L 440 302 L 124 332 L 128 374 L 92 374 L 90 330 L 98 320 L 92 306 L 52 296 L 22 260 L 106 234 L 134 234 L 134 154 L 146 132 L 144 112 Z"
+            fill="rgba(68, 255, 0, 0.03)"
+            stroke="#44FF00"
+            stroke-width="8"
+            stroke-opacity="0.22"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          />
+
+          <!-- Crisp Main Neon Green Route Loop -->
+          <path d="
+            M 148 96 L 200 84 L 246 95 L 310 95 L 415 80 L 502 68 L 552 72 L 610 112 L 652 104 L 718 58 L 840 16 L 876 18 L 904 214 L 724 246 L 668 202 L 696 168 L 702 136 L 692 126 L 614 134 L 608 144 L 600 136 L 554 164 L 506 174 L 492 154 L 468 166 L 464 154 L 442 154 L 442 184 L 506 196 L 522 216 L 532 218 L 534 234 L 526 248 L 516 242 L 496 254 L 462 246 L 440 248 L 440 302 L 124 332 L 128 374 L 92 374 L 90 330 L 98 320 L 92 306 L 52 296 L 22 260 L 106 234 L 134 234 L 134 154 L 146 132 L 144 112 Z"
+            fill="none"
+            stroke="#44FF00"
+            stroke-width="4.5"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            filter="url(#neon-glow)"
+          />
+
+          <!-- Direction Arrows along track -->
+          <polygon points="365,81 376,85 366,91" fill="#FFFFFF" opacity="0.85" />
+          <polygon points="790,30 801,29 793,38" fill="#FFFFFF" opacity="0.85" />
+          <polygon points="815,234 804,232 812,224" fill="#FFFFFF" opacity="0.85" />
+          <polygon points="280,322 269,319 278,312" fill="#FFFFFF" opacity="0.85" />
+          <polygon points="129,192 134,181 139,192" fill="#FFFFFF" opacity="0.85" />
+
+          <!-- START / FINISH Vertical Checkered Flag Banner -->
+          <g transform="translate(302, 62)">
+            <rect x="0" y="0" width="24" height="54" rx="2" fill="#FFFFFF" stroke="#0F1718" stroke-width="1" />
+            <g fill="#111827">
+              <rect x="0" y="0" width="8" height="7.7" />
+              <rect x="16" y="0" width="8" height="7.7" />
+              <rect x="8" y="7.7" width="8" height="7.7" />
+              <rect x="0" y="15.4" width="8" height="7.7" />
+              <rect x="16" y="15.4" width="8" height="7.7" />
+              <rect x="8" y="23.1" width="8" height="7.7" />
+              <rect x="0" y="30.8" width="8" height="7.7" />
+              <rect x="16" y="30.8" width="8" height="7.7" />
+              <rect x="8" y="38.5" width="8" height="7.7" />
+              <rect x="0" y="46.2" width="8" height="7.8" />
+              <rect x="16" y="46.2" width="8" height="7.8" />
+            </g>
+          </g>
+
+          <!-- START & FINISH Labels -->
+          <text x="294" y="81" text-anchor="end" fill="#FFFFFF" font-family="'Space Grotesk', Inter, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">
+            START
+          </text>
+          <text x="334" y="81" text-anchor="start" fill="#FFFFFF" font-family="'Space Grotesk', Inter, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">
+            FINISH
+          </text>
+
+          <!-- WATER STATION Pin & Label -->
+          <g transform="translate(462, 134)">
+            <path d="M 0 -18 C -5.5 -18 -10 -13.5 -10 -8 C -10 -1.5 0 8 0 8 C 0 8 10 -1.5 10 -8 C 10 -13.5 5.5 -18 0 -18 Z"
+              fill="#1A2628" stroke="#44FF00" stroke-width="2.4" />
+            <circle cx="0" cy="-8" r="3.2" fill="#44FF00" />
+            <text x="15" y="-4" fill="#FFFFFF" font-family="'Space Grotesk', Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="0.7">
+              WATER STATION
+            </text>
+          </g>
+
+          <!-- Distance Badge Bottom-Right -->
+          <g transform="translate(736, 338)">
+            <rect x="0" y="0" width="162" height="32" rx="8" fill="rgba(0,0,0,0.45)" stroke="rgba(255,255,255,0.12)" />
+            <circle cx="16" cy="16" r="4.5" fill="#44FF00" />
+            <text x="28" y="20" fill="#E2E8F0" font-family="'Space Grotesk', Inter, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6">
+              TOTAL JARAK: 5.0 KM
+            </text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function initRouteMaps() {
+      const routeSVG = getRouteMapSVG();
+      ['route-map-container', 'route-zoom-container'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = routeSVG;
+      });
+    }
+
+    function openRouteZoomModal() {
+      const modal = document.getElementById('route-zoom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRouteZoomModal() {
+      const modal = document.getElementById('route-zoom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. STATE MANAGEMENT & LOCALSTORAGE + GOOGLE SHEETS SYNC
+    // -----------------------------------------------------------------------
+    const STORAGE_KEY = 'genz_mlayu_2026_registrations';
+    const GSHEET_URL_KEY = 'genz_mlayu_2026_gsheet_url';
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbxV-CRxhjrhIFjh5yaIVnqLu0fiKLzTUFeogTmcRRQUfhRTowjEEUw_SUfjOd1zcFaH/exec';
+
+    let registrations = [];
+    let googleSheetWebAppUrl = DEFAULT_GSHEET_URL;
+
+    function loadState() {
+      try {
+        const savedData = localStorage.getItem(STORAGE_KEY);
+        if (savedData) {
+          const parsed = JSON.parse(savedData);
+          // Filter out any previously stored demo entries so only real registrations remain
+          registrations = Array.isArray(parsed)
+            ? parsed.filter(item => !String(item.id || '').startsWith('demo-'))
+            : [];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(registrations));
+        } else {
+          registrations = [];
+        }
+        const savedUrl = localStorage.getItem(GSHEET_URL_KEY);
+        googleSheetWebAppUrl = (savedUrl && savedUrl.trim()) ? savedUrl.trim() : DEFAULT_GSHEET_URL;
+        localStorage.setItem(GSHEET_URL_KEY, googleSheetWebAppUrl);
+        document.getElementById('apps-script-url').value = googleSheetWebAppUrl;
+      } catch (err) {
+        console.error('Error loading state:', err);
+        registrations = [];
+        googleSheetWebAppUrl = DEFAULT_GSHEET_URL;
+        document.getElementById('apps-script-url').value = googleSheetWebAppUrl;
+      }
+      updateGoogleSheetIndicator();
+      updateAllUI();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(registrations));
+      } catch (err) {
+        console.error('Error saving state:', err);
+      }
+      updateAllUI();
+    }
+
+    function generateNextBibNumber() {
+      if (registrations.length === 0) return 'GZM-001';
+      let maxNum = 0;
+      registrations.forEach(r => {
+        const match = String(r.bibNumber || '').match(/(\d+)$/);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (num > maxNum) maxNum = num;
+        }
+      });
+      return `GZM-${String(maxNum + 1).padStart(3, '0')}`;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. GOOGLE SHEETS AUTOMATIC SYNC ENGINE
+    // -----------------------------------------------------------------------
+    async function sendRowToGoogleSheet(participant) {
+      if (!googleSheetWebAppUrl) return false;
+
+      try {
+        await fetch(googleSheetWebAppUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+          },
+          body: JSON.stringify(participant),
+        });
+
+        participant.syncedToSheet = true;
+        saveState();
+        return true;
+      } catch (error) {
+        console.error('Google Sheet Sync Error:', error);
+        return false;
+      }
+    }
+
+    async function syncAllUnsyncedToGoogleSheet() {
+      if (!googleSheetWebAppUrl) {
+        showToast('URL Google Apps Script belum diatur. Silakan tempel URL terlebih dahulu.', 'warning');
+        openGoogleSheetModal();
+        return;
+      }
+
+      const unsynced = registrations.filter(r => !r.syncedToSheet);
+      if (unsynced.length === 0) {
+        showToast('Semua data peserta sudah tersinkronisasi ke Google Sheet!', 'success');
+        return;
+      }
+
+      showToast(`Mengirim ${unsynced.length} data ke Google Sheet...`, 'info');
+      for (const item of unsynced) {
+        await sendRowToGoogleSheet(item);
+      }
+      showToast(`${unsynced.length} data berhasil dikirim ke Google Sheet!`, 'success');
+    }
+
+    function saveGoogleSheetUrl() {
+      const input = document.getElementById('apps-script-url').value.trim();
+      const targetUrl = input || DEFAULT_GSHEET_URL;
+      if (targetUrl && !targetUrl.startsWith('https://script.google.com/')) {
+        showToast('Pastikan URL diawali dengan https://script.google.com/...', 'error');
+        return;
+      }
+      googleSheetWebAppUrl = targetUrl;
+      localStorage.setItem(GSHEET_URL_KEY, googleSheetWebAppUrl);
+      updateGoogleSheetIndicator();
+      closeGoogleSheetModal();
+      showToast(
+        'Koneksi Google Sheets aktif! Pendaftar baru akan otomatis tersimpan.',
+        'success'
+      );
+    }
+
+    function updateGoogleSheetIndicator() {
+      const dot = document.getElementById('gsheet-status-dot');
+      const text = document.getElementById('gsheet-status-text');
+      if (googleSheetWebAppUrl) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        text.textContent = 'Google Sheets Terhubung (Auto-Sync Aktif)';
+        text.className = 'text-emerald-400 font-semibold';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+        text.textContent = 'Rekap Lokal Aktif (Hubungkan Google Sheet untuk Auto-Sync)';
+        text.className = 'text-slate-300 font-medium';
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. FORM SUBMISSION HANDLER
+    // -----------------------------------------------------------------------
+    document.getElementById('registration-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const submitBtn = document.getElementById('submit-btn');
+      const originalBtnHTML = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Memproses & Menyimpan Data...</span>';
+
+      const formData = new FormData(this);
+      const bibNumber = generateNextBibNumber();
+      const nowStr = new Date().toLocaleString('id-ID', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+
+      const newParticipant = {
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        timestamp: nowStr,
+        bibNumber: bibNumber,
+        fullName: toTitleCase(formData.get('fullName')),
+        gender: formData.get('gender'),
+        category: formData.get('category'),
+        origin: toTitleCase(formData.get('origin')),
+        whatsapp: formData.get('whatsapp').trim(),
+        emergencyName: toTitleCase(formData.get('emergencyName')),
+        emergencyPhone: formData.get('emergencyPhone').trim(),
+        medicalNotes: (formData.get('medicalNotes') || '').trim()
+          ? toTitleCase(formData.get('medicalNotes'))
+          : 'Sehat / Tidak ada',
+        syncedToSheet: false,
+      };
+
+      // Save to automatic recap list
+      registrations.unshift(newParticipant);
+      saveState();
+
+      // Send automatically to Google Sheet if configured
+      if (googleSheetWebAppUrl) {
+        await sendRowToGoogleSheet(newParticipant);
+      }
+
+      // Reset form & restore button
+      this.reset();
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHTML;
+
+      // Show Digital E-BIB Card Modal
+      openEbibModal(newParticipant);
+      showToast(`Selamat! ${newParticipant.fullName} terdaftar dengan BIB ${newParticipant.bibNumber}`, 'success');
+    });
+
+    // -----------------------------------------------------------------------
+    // 5. RECAP TABLE RENDERING, SEARCH, FILTER & CSV EXPORT
+    // -----------------------------------------------------------------------
+    function updateAllUI() {
+      const total = registrations.length;
+      const putra = registrations.filter(r => r.gender === 'Putra').length;
+      const putri = registrations.filter(r => r.gender === 'Putri').length;
+      const remaja = registrations.filter(r => r.category === 'Pra-Remaja' || r.category === 'Remaja').length;
+      const usman = registrations.filter(r => r.category === 'Pra-Nikah / Usman').length;
+
+      document.getElementById('nav-badge-count').textContent = total;
+      document.getElementById('mobile-badge-count').textContent = total;
+      document.getElementById('tab-badge-count').textContent = total;
+      document.getElementById('form-total-counter').textContent = `${total} Peserta`;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-putra').textContent = putra;
+      document.getElementById('stat-putri').textContent = putri;
+      document.getElementById('stat-remaja').textContent = remaja;
+      document.getElementById('stat-usman').textContent = usman;
+
+      renderRecapTable();
+    }
+
+    function renderRecapTable() {
+      const tbody = document.getElementById('recap-table-body');
+      const query = (document.getElementById('recap-search').value || '').toLowerCase().trim();
+      const genderFilter = document.getElementById('recap-filter-gender').value;
+      const categoryFilter = document.getElementById('recap-filter-category').value;
+
+      const filtered = registrations.filter(item => {
+        const matchesQuery =
+          item.fullName.toLowerCase().includes(query) ||
+          item.bibNumber.toLowerCase().includes(query) ||
+          item.origin.toLowerCase().includes(query) ||
+          item.whatsapp.toLowerCase().includes(query);
+        const matchesGender = genderFilter === 'ALL' || item.gender === genderFilter;
+        const matchesCategory = categoryFilter === 'ALL' || item.category === categoryFilter;
+        return matchesQuery && matchesGender && matchesCategory;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-12 text-center text-slate-400">
+              <i class="fa-solid fa-folder-open text-3xl mb-2 block text-slate-500"></i>
+              Belum ada data peserta yang sesuai filter.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(item => {
+          const genderBadge =
+            item.gender === 'Putra'
+              ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300">Putra</span>'
+              : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-pink-500/20 text-pink-300">Putri</span>';
+
+          const sheetBadge = item.syncedToSheet
+            ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300"><i class="fa-solid fa-check"></i> Terkirim</span>'
+            : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300"><i class="fa-solid fa-database"></i> Lokal</span>';
+
+          return `
+            <tr class="hover:bg-white/5 transition">
+              <td class="py-3.5 px-4 font-bold pixel-font text-limeBrand whitespace-nowrap">${item.bibNumber}</td>
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-white">${escapeHTML(item.fullName)}</div>
+                <div class="text-[11px] text-slate-400">${item.timestamp}</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap">${genderBadge}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-slate-200 font-medium">${escapeHTML(item.category)}</td>
+              <td class="py-3.5 px-4 text-slate-300">${escapeHTML(item.origin)}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-slate-300 font-mono text-xs">${escapeHTML(item.whatsapp)}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-xs text-slate-300">
+                <div class="font-semibold text-white">${escapeHTML(item.emergencyName)}</div>
+                <div class="text-[11px] text-slate-400 font-mono">${escapeHTML(item.emergencyPhone)}</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap">${sheetBadge}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right space-x-1.5">
+                <button type="button" onclick="viewParticipantBib('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-limeBrand/20 hover:bg-limeBrand text-limeBrand hover:text-slateLogo text-xs font-bold transition" title="Lihat E-BIB">
+                  <i class="fa-solid fa-ticket"></i> BIB
+                </button>
+                <button type="button" onclick="deleteParticipant('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500 text-red-400 hover:text-white text-xs font-bold transition" title="Hapus Data">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function viewParticipantBib(id) {
+      const found = registrations.find(r => r.id === id);
+      if (found) openEbibModal(found);
+    }
+
+    function deleteParticipant(id) {
+      registrations = registrations.filter(r => r.id !== id);
+      saveState();
+      showToast('Data peserta dihapus dari rekap lokal.', 'info');
+    }
+
+    const EXPORT_PASSWORD = 'mbohraroh';
+
+    function openExportPasswordModal() {
+      if (registrations.length === 0) {
+        showToast('Belum ada data pendaftar untuk diunduh.', 'warning');
+        return;
+      }
+      document.getElementById('export-password-input').value = '';
+      document.getElementById('export-password-error').classList.add('hidden');
+      const modal = document.getElementById('export-password-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('export-password-input').focus(), 50);
+    }
+
+    function closeExportPasswordModal() {
+      const modal = document.getElementById('export-password-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifyAndExportCSV(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById('export-password-input');
+      const errorEl = document.getElementById('export-password-error');
+
+      if (inputEl.value !== EXPORT_PASSWORD) {
+        errorEl.classList.remove('hidden');
+        showToast('Sandi export salah!', 'error');
+        inputEl.focus();
+        return;
+      }
+
+      errorEl.classList.add('hidden');
+      closeExportPasswordModal();
+      exportToCSV();
+    }
+
+    function toTitleCase(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/(^|[\s\-\/(.])([a-zà-öø-ÿ])/g, (_, sep, ch) => sep + ch.toUpperCase());
+    }
+
+    function exportToCSV() {
+      if (registrations.length === 0) {
+        showToast('Belum ada data pendaftar untuk diunduh.', 'warning');
+        return;
+      }
+
+      // Urutkan berdasarkan No. BIB agar rekap eksportan tertata rapi
+      const sorted = [...registrations].sort((a, b) =>
+        String(a.bibNumber || '').localeCompare(String(b.bibNumber || ''), 'id', { numeric: true })
+      );
+
+      const headers = [
+        'No. BIB',
+        'Waktu Daftar',
+        'Nama Lengkap',
+        'Jenis Kelamin',
+        'Kategori Jenjang',
+        'Asal Kelompok / Desa',
+        'No. WhatsApp',
+        'Kontak Darurat',
+        'No. HP Darurat',
+        'Riwayat Kesehatan',
+        'Status Sheet',
+      ];
+
+      const escapeCSV = (val, sep = ';') => {
+        const s = String(val ?? '').replace(/\r?\n/g, ' ').trim();
+        const escaped = s.replace(/"/g, '""');
+        return /[";,\n]/.test(escaped) ? `"${escaped}"` : escaped;
+      };
+
+      // Gunakan titik koma (;) agar kolom Excel/LibreOffice locale Indonesia otomatis terpisah rapi
+      const sep = ';';
+      const rows = sorted.map(r => [
+        escapeCSV(r.bibNumber, sep),
+        escapeCSV(r.timestamp, sep),
+        escapeCSV(toTitleCase(r.fullName), sep),
+        escapeCSV(r.gender, sep),
+        escapeCSV(r.category, sep),
+        escapeCSV(toTitleCase(r.origin), sep),
+        escapeCSV(`'${r.whatsapp}`, sep),
+        escapeCSV(toTitleCase(r.emergencyName), sep),
+        escapeCSV(`'${r.emergencyPhone}`, sep),
+        escapeCSV(toTitleCase(r.medicalNotes), sep),
+        escapeCSV(r.syncedToSheet ? 'Terkirim' : 'Lokal', sep),
+      ]);
+
+      const csvContent =
+        '\uFEFF' +
+        `sep=${sep}\n` +
+        [headers.map(h => escapeCSV(h, sep)).join(sep), ...rows.map(row => row.join(sep))].join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `Rekap_GenZ_Mlayu_5KM_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('File CSV rekap pendaftaran berhasil diunduh dengan format rapi!', 'success');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. UI NAVIGATION, MODALS, CLIPBOARD & COUNTDOWN
+    // -----------------------------------------------------------------------
+    function switchMainTab(tabName) {
+      const viewEvent = document.getElementById('view-event');
+      const viewRekap = document.getElementById('view-rekap');
+      const btnEvent = document.getElementById('tab-btn-event');
+      const btnRekap = document.getElementById('tab-btn-rekap');
+
+      if (tabName === 'rekap') {
+        viewEvent.classList.add('hidden');
+        viewRekap.classList.remove('hidden');
+        btnRekap.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-limeBrand text-slateLogo shadow transition flex items-center justify-center gap-2';
+        btnEvent.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        viewRekap.classList.add('hidden');
+        viewEvent.classList.remove('hidden');
+        btnEvent.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-limeBrand text-slateLogo shadow transition';
+        btnRekap.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-2';
+      }
+    }
+
+    function openEbibModal(participant) {
+      document.getElementById('ebib-number').textContent = participant.bibNumber;
+      document.getElementById('ebib-name').textContent = participant.fullName;
+      document.getElementById('ebib-cat-gender').textContent = `${participant.category} • ${participant.gender}`;
+      document.getElementById('ebib-origin').textContent = participant.origin;
+      document.getElementById('ebib-sync-badge').innerHTML = participant.syncedToSheet
+        ? '<i class="fa-solid fa-circle-check mr-1"></i>Tersimpan & Terkirim ke Google Sheet'
+        : '<i class="fa-solid fa-circle-check mr-1"></i>Tersimpan di Rekap Otomatis';
+
+      const modal = document.getElementById('ebib-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEbibModal() {
+      const modal = document.getElementById('ebib-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openGoogleSheetModal() {
+      const modal = document.getElementById('gsheet-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGoogleSheetModal() {
+      const modal = document.getElementById('gsheet-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyAppsScriptCode() {
+      const codeText = document.getElementById('apps-script-code').innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = codeText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Kode Google Apps Script berhasil disalin ke clipboard!', 'success');
+      } catch (err) {
+        showToast('Gagal menyalin kode otomatis. Silakan blok manual.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    // Countdown to Saturday, December 26, 2026 at 06:00:00 WIB (UTC+7)
+    function startCountdown() {
+      const targetDate = new Date('2026-12-26T06:00:00+07:00').getTime();
+
+      function updateTimer() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          document.getElementById('cd-days').textContent = '00';
+          document.getElementById('cd-hours').textContent = '00';
+          document.getElementById('cd-minutes').textContent = '00';
+          document.getElementById('cd-seconds').textContent = '00';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+
+    // Custom Toast Notification (Replaces alert())
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const styles = {
+        success: 'bg-slateLogo border-limeBrand text-white',
+        error: 'bg-red-950 border-red-500 text-white',
+        warning: 'bg-amber-950 border-amber-400 text-white',
+        info: 'bg-slateLogo border-white/30 text-white',
+      };
+
+      const icons = {
+        success: '<i class="fa-solid fa-circle-check text-limeBrand text-lg"></i>',
+        error: '<i class="fa-solid fa-circle-exclamation text-red-400 text-lg"></i>',
+        warning: '<i class="fa-solid fa-triangle-exclamation text-amber-400 text-lg"></i>',
+        info: '<i class="fa-solid fa-circle-info text-sky-400 text-lg"></i>',
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-2xl transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        ${icons[type] || icons.info}
+        <p class="text-xs sm:text-sm font-semibold leading-snug flex-1">${escapeHTML(message)}</p>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function initAutoCapitalizeInputs() {
+      const titleCaseIds = ['fullName', 'origin', 'emergencyName', 'medicalNotes'];
+      titleCaseIds.forEach(id => {
+        const input = document.getElementById(id);
+        if (!input) return;
+
+        input.addEventListener('input', () => {
+          const start = input.selectionStart;
+          const end = input.selectionEnd;
+          const formatted = input.value.replace(/(^|[\s\-\/(.])([a-zà-öø-ÿ])/g, (_, sep, ch) => sep + ch.toUpperCase());
+          if (formatted !== input.value) {
+            input.value = formatted;
+            if (typeof start === 'number' && typeof end === 'number') {
+              input.setSelectionRange(start, end);
+            }
+          }
+        });
+
+        input.addEventListener('blur', () => {
+          input.value = toTitleCase(input.value);
+        });
+      });
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initLogos();
+      initRouteMaps();
+      initAutoCapitalizeInputs();
+      startCountdown();
+      loadState();
+      // Kirim otomatis data peserta yang sudah terdaftar sebelumnya (jika ada yang belum terkirim)
+      if (googleSheetWebAppUrl && registrations.some(r => !r.syncedToSheet)) {
+        syncAllUnsyncedToGoogleSheet();
+      }
+    });
+  </script>
+</body>
+</html>
